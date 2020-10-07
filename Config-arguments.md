@@ -100,7 +100,7 @@ These settings apply to small fully connected networks that are used in various 
 
 - `epochs`: Number of training epochs
 
-- `use_frequencies`: Defines the time step frequencies to use (daily, hourly, ...). Use [pandas frequency strings](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html?highlight=frequency#timeseries-offset-aliases) to define frequencies. Note: The strings need to include values, e.g., '1D' instead of 'D'. If used, `predict_last_n` and `seq_length` must be dictionaries.
+- `use_frequencies`: Defines the time step frequencies to use (daily, hourly, ...). Use [pandas frequency strings](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#timeseries-offset-aliases) to define frequencies. Note: The strings need to include values, e.g., '1D' instead of 'D'. If used, `predict_last_n` and `seq_length` must be dictionaries.
 
 - `no_loss_frequencies`: Subset of frequencies from `use_frequencies` that are "evaluation-only", i.e., the model will get input and produce output in the frequencies listed here, but they will not be considered in the calculation of loss and regularization terms.
 
@@ -120,11 +120,11 @@ These settings apply to small fully connected networks that are used in various 
 
 - `save_weights_every`: Interval, in which the weights of the model are stored to disk. `1` means to store the weights after each epoch.
 
-### Multi-frequency training settings
+### Multi-timescale training settings
 
-- `transfer_multifreq_states`: Specifies if and how hidden and cell states are transferred from lower to higher frequencies. This configuration should be a dictionary with keys `h` (hidden state) and `c` (cell state). Possible values are `[None, linear, identity]`. If `transfer_multifreq_states` is not provided or empty, the default is linear transfer.
+- `transfer_mtslstm_states`: Specifies if and how hidden and cell states are transferred from lower to higher frequencies. This configuration should be a dictionary with keys `h` (hidden state) and `c` (cell state). Possible values are `[None, linear, identity]`. If `transfer_mtslstm_states` is not provided or empty, the default is linear transfer.
 
-- `per_frequency_lstm`: If True, will use a distinct LSTM with individual weights for each frequency. If False, will use a single LSTM for all frequencies and use one-hot-encoding to identify the current input frequency. In both cases, `transfer_multifreq_states` can be used to configure hidden and cell state transfer.
+- `shared_mtslstm`: If True, will use a distinct LSTM with individual weights for each timescale. If False, will use a single LSTM for all timescales and use one-hot-encoding to identify the current input timescale. In both cases, `transfer_mtslstm_states` can be used to configure hidden and cell state transfer.
 
 ## Logger settings
 
