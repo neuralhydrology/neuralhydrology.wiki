@@ -124,7 +124,7 @@ These settings apply to small fully connected networks that are used in various 
 
 - `transfer_mtslstm_states`: Specifies if and how hidden and cell states are transferred from lower to higher frequencies. This configuration should be a dictionary with keys `h` (hidden state) and `c` (cell state). Possible values are `[None, linear, identity]`. If `transfer_mtslstm_states` is not provided or empty, the default is linear transfer.
 
-- `shared_mtslstm`: If True, will use a distinct LSTM with individual weights for each timescale. If False, will use a single LSTM for all timescales and use one-hot-encoding to identify the current input timescale. In both cases, `transfer_mtslstm_states` can be used to configure hidden and cell state transfer.
+- `shared_mtslstm`: If False, will use a distinct LSTM with individual weights for each timescale. If True, will use a single LSTM for all timescales and use one-hot-encoding to identify the current input timescale. In both cases, `transfer_mtslstm_states` can be used to configure hidden and cell state transfer.
 
 ## Logger settings
 
